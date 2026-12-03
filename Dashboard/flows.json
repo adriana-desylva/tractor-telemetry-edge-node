@@ -1,0 +1,709 @@
+[
+    {
+        "id": "9e3b6308e7eb31fc",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "ed48dd671b120832",
+        "type": "mqtt-broker",
+        "name": "Tractor MQTT Broker",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "8e29bcd4075d4463",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "d7583fa17b8973e3",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "27af6ffd747d929a",
+        "type": "ui-page",
+        "name": "Tractor Telemetry",
+        "ui": "8e29bcd4075d4463",
+        "path": "/tractor",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "d7583fa17b8973e3",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "2b068d884633a993",
+        "type": "ui-group",
+        "name": "Sensor Readings",
+        "page": "27af6ffd747d929a",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "b1807eb2132820fd",
+        "type": "ui-group",
+        "name": "Simulation Overview",
+        "page": "27af6ffd747d929a",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "d07be0e9e04e70d7",
+        "type": "ui-group",
+        "name": "Sensor Trends",
+        "page": "27af6ffd747d929a",
+        "width": "12",
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "bcb0c7f85616441b",
+        "type": "mqtt in",
+        "z": "9e3b6308e7eb31fc",
+        "name": "Tractor Live Data",
+        "topic": "vten/tractor-demo-7826/#",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "ed48dd671b120832",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 80,
+        "y": 260,
+        "wires": [
+            [
+                "294dc4dc190021bd",
+                "340a193ff27501e1",
+                "3628e39b3d52bf66",
+                "df29b4311d69249a"
+            ]
+        ]
+    },
+    {
+        "id": "340a193ff27501e1",
+        "type": "debug",
+        "z": "9e3b6308e7eb31fc",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 360,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "294dc4dc190021bd",
+        "type": "function",
+        "z": "9e3b6308e7eb31fc",
+        "name": "Extract Sensor Readings",
+        "func": "\nlet data = msg.payload;\n\n// Output 1: Temperature\nlet temperature = {\n    payload: Number(data.temperature)\n};\n\n// Output 2: Battery voltage\nlet battery = {\n    payload: Number(data.battery)\n};\n\n// Output 3: Engine RPM\nlet rpm = {\n    payload: Number(data.rpm)\n};\n\n// Output 4: System status\nlet status = {\n    payload: data.status\n};\n\n// Output 5: Active warnings\nlet warnings = {\n    payload: data.warnings\n};\n\nreturn [\n    temperature,\n    battery,\n    rpm,\n    status,\n    warnings\n];\n\n",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 260,
+        "wires": [
+            [
+                "31e64477a325e492",
+                "fd2fec927757fd7d"
+            ],
+            [
+                "b5c6db8e0e01c4bd",
+                "2bc4aafd4b286b1f"
+            ],
+            [
+                "aa9c22de1480b6aa",
+                "bbcf08345c6443d8"
+            ],
+            [
+                "0f5d33f0b89a0643"
+            ],
+            [
+                "a594e8c62c35a1ac"
+            ]
+        ]
+    },
+    {
+        "id": "31e64477a325e492",
+        "type": "ui-gauge",
+        "z": "9e3b6308e7eb31fc",
+        "name": "Temperature",
+        "group": "2b068d884633a993",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "3",
+        "height": "3",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Coolant Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "95",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "105",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "150",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 590,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b5c6db8e0e01c4bd",
+        "type": "ui-gauge",
+        "z": "9e3b6308e7eb31fc",
+        "name": "Battery",
+        "group": "2b068d884633a993",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "3",
+        "height": "3",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Battery Voltage",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "V",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "10",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "12",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "12.5",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "10",
+        "max": "16",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 580,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "aa9c22de1480b6aa",
+        "type": "ui-gauge",
+        "z": "9e3b6308e7eb31fc",
+        "name": "Engine RPM",
+        "group": "2b068d884633a993",
+        "order": 4,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "3",
+        "height": "3",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Engine RPM",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "RPM",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2500",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2700",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "3000",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 590,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0f5d33f0b89a0643",
+        "type": "ui-text-input",
+        "z": "9e3b6308e7eb31fc",
+        "group": "2b068d884633a993",
+        "name": "System Status",
+        "label": "System Status",
+        "order": 5,
+        "width": "0",
+        "height": "0",
+        "topic": "payload",
+        "topicType": "msg",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 600,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a594e8c62c35a1ac",
+        "type": "ui-text-input",
+        "z": "9e3b6308e7eb31fc",
+        "group": "2b068d884633a993",
+        "name": "Active Warnings",
+        "label": "Active Warnings",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "topic": "payload",
+        "topicType": "msg",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 600,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3628e39b3d52bf66",
+        "type": "ui-template",
+        "z": "9e3b6308e7eb31fc",
+        "group": "b1807eb2132820fd",
+        "page": "",
+        "ui": "",
+        "name": "Automatic Scenario Display",
+        "order": 1,
+        "width": "12",
+        "height": "3",
+        "head": "",
+        "format": "\n<template>\n  <div class=\"scenario-panel\">\n\n    <div class=\"scenario-header\">\n      <span>TRACTOR TELEMETRY SYSTEM</span>\n      <span class=\"scenario-mode\">\n        {{ msg?.payload?.mode || 'WAITING' }}\n      </span>\n    </div>\n\n    <div class=\"scenario-title\">\n      {{ msg?.payload?.scenario || 'Waiting for data...' }}\n    </div>\n\n    <div v-if=\"msg?.payload?.mode === 'AUTOMATIC'\">\n\n      <div class=\"scenario-details\">\n        <span>\n          Scenario {{ msg.payload.scenario_number }} of 10\n        </span>\n\n        <span>\n          Next scenario in\n          {{ msg.payload.scenario_remaining_s }} s\n        </span>\n      </div>\n\n      <div class=\"scenario-progress\">\n        <div class=\"scenario-progress-fill\"\n          :style=\"{\n            width: Math.min(100, Math.max(0,\n              (30 - msg.payload.scenario_remaining_s)\n              / 30 * 100\n            )) + '%'\n          }\">\n        </div>\n      </div>\n\n      <div class=\"scenario-cycles\">\n        Completed cycles:\n        {{ msg.payload.scenario_cycles }}\n      </div>\n\n    </div>\n  </div>\n</template>\n\n<style>\n.scenario-panel {\n  background: #1e293b;\n  color: white;\n  padding: 20px;\n  border-radius: 12px;\n}\n\n.scenario-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  font-size: 12px;\n  letter-spacing: 1px;\n  font-weight: bold;\n  color: #cbd5e1;\n}\n\n.scenario-mode {\n  background: #166534;\n  color: white;\n  padding: 5px 10px;\n  border-radius: 6px;\n}\n\n.scenario-title {\n  font-size: 26px;\n  font-weight: bold;\n  margin: 12px 0;\n}\n\n.scenario-details {\n  display: flex;\n  justify-content: space-between;\n  font-size: 14px;\n}\n\n.scenario-progress {\n  height: 8px;\n  background: #475569;\n  border-radius: 5px;\n  margin-top: 12px;\n  overflow: hidden;\n}\n\n.scenario-progress-fill {\n  height: 100%;\n  background: #4ade80;\n  transition: width 0.5s;\n}\n\n.scenario-cycles {\n  font-size: 12px;\n  color: #94a3b8;\n  margin-top: 8px;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 340,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "df29b4311d69249a",
+        "type": "ui-template",
+        "z": "9e3b6308e7eb31fc",
+        "group": "2b068d884633a993",
+        "page": "",
+        "ui": "",
+        "name": "System Status",
+        "order": 1,
+        "width": "12",
+        "height": "3",
+        "head": "",
+        "format": "\n<template>\n  <div class=\"tractor-status\"\n       :class=\"{\n         normal: msg?.payload?.status === 'NORMAL',\n         warning: msg?.payload?.status === 'WARNING'\n       }\">\n\n    <div class=\"status-label\">\n      SYSTEM STATUS\n    </div>\n\n    <div class=\"status-value\">\n      {{ msg?.payload?.status || 'WAITING FOR DATA' }}\n    </div>\n\n    <div v-if=\"msg?.payload?.warnings === 'NORMAL'\">\n      No active warnings detected.\n    </div>\n\n    <div v-else-if=\"msg?.payload?.warnings\">\n\n      <div class=\"warning-item\"\n        v-if=\"msg.payload.warnings.includes('TEMP_HIGH')\">\n        ⚠ High coolant temperature\n      </div>\n\n      <div class=\"warning-item\"\n        v-if=\"msg.payload.warnings.includes('BATTERY_LOW')\">\n        ⚠ Low battery voltage\n      </div>\n\n      <div class=\"warning-item\"\n        v-if=\"msg.payload.warnings.includes('RPM_HIGH')\">\n        ⚠ Engine overspeed\n      </div>\n\n    </div>\n  </div>\n</template>\n\n<style>\n.tractor-status {\n  padding: 18px;\n  border-radius: 10px;\n  background: #f1f5f9;\n  color: #334155;\n  border-left: 6px solid #94a3b8;\n}\n\n.tractor-status.normal {\n  background: #ecfdf5;\n  color: #166534;\n  border-left-color: #22c55e;\n}\n\n.tractor-status.warning {\n  background: #fef2f2;\n  color: #991b1b;\n  border-left-color: #ef4444;\n}\n\n.status-label {\n  font-size: 12px;\n  font-weight: bold;\n  letter-spacing: 2px;\n}\n\n.status-value {\n  font-size: 28px;\n  font-weight: bold;\n  margin: 8px 0;\n}\n\n.warning-item {\n  font-size: 15px;\n  margin-top: 5px;\n  font-weight: 500;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 300,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fd2fec927757fd7d",
+        "type": "ui-chart",
+        "z": "9e3b6308e7eb31fc",
+        "group": "d07be0e9e04e70d7",
+        "name": "Temperature History",
+        "label": "Coolant Temperature (°C)",
+        "order": 1,
+        "chartType": "line",
+        "category": "",
+        "categoryType": "none",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "150",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "5",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "4",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 620,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2bc4aafd4b286b1f",
+        "type": "ui-chart",
+        "z": "9e3b6308e7eb31fc",
+        "group": "d07be0e9e04e70d7",
+        "name": "Battery History",
+        "label": "Battery Voltage (V)",
+        "order": 2,
+        "chartType": "line",
+        "category": "",
+        "categoryType": "none",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "10",
+        "ymax": "16",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "5",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "4",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 600,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bbcf08345c6443d8",
+        "type": "ui-chart",
+        "z": "9e3b6308e7eb31fc",
+        "group": "d07be0e9e04e70d7",
+        "name": "RPM History",
+        "label": "Engine Speed (RPM)",
+        "order": 3,
+        "chartType": "line",
+        "category": "",
+        "categoryType": "none",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "3000",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "5",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "4",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 590,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "136f54bfe2b42b78",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    }
+]

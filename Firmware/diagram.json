@@ -1,0 +1,105 @@
+
+{
+  "version": 1,
+  "author": "Tractor Telemetry Project",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potTemp",
+      "top": -90,
+      "left": -220,
+      "attrs": {
+        "value": "580"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potBattery",
+      "top": 30,
+      "left": -220,
+      "attrs": {
+        "value": "580"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potRPM",
+      "top": 150,
+      "left": -220,
+      "attrs": {
+        "value": "614"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": -40,
+      "left": 190,
+      "attrs": {
+        "color": "green",
+        "label": "NORMAL"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": 100,
+      "left": 190,
+      "attrs": {
+        "color": "red",
+        "label": "WARNING"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 10,
+      "left": 120,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 150,
+      "left": 120,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [ "potTemp:VCC", "esp:3V3", "red", [] ],
+    [ "potTemp:GND", "esp:GND.1", "black", [] ],
+    [ "potTemp:SIG", "esp:34", "green", [] ],
+
+    [ "potBattery:VCC", "esp:3V3", "red", [] ],
+    [ "potBattery:GND", "esp:GND.1", "black", [] ],
+    [ "potBattery:SIG", "esp:35", "blue", [] ],
+
+    [ "potRPM:VCC", "esp:3V3", "red", [] ],
+    [ "potRPM:GND", "esp:GND.1", "black", [] ],
+    [ "potRPM:SIG", "esp:32", "orange", [] ],
+
+    [ "esp:25", "r1:1", "green", [] ],
+    [ "r1:2", "ledGreen:A", "green", [] ],
+    [ "ledGreen:C", "esp:GND.2", "black", [] ],
+
+    [ "esp:26", "r2:1", "red", [] ],
+    [ "r2:2", "ledRed:A", "red", [] ],
+    [ "ledRed:C", "esp:GND.2", "black", [] ],
+
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ]
+  ],
+  "dependencies": {}
+}

@@ -45,4 +45,5 @@ The simulation progresses through ten operating scenarios:
 4. Configure the MQTT broker and matching topics.
 5. Deploy the Node-RED flow.
 6. Start the Wokwi simulation and observe in the Node-RED dashboard.
-## Project 
+## Project Status
+The current implementation demonstrates automated telemetry generation, fault detection and remote monitoring in a simulated environment.
